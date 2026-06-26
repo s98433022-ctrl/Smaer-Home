@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Home Controller</title>
+  
+  <!-- FontAwesome Icon Client Link -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="header-section">
+    <h1>Smart Home</h1>
+    <div id="statusBadge" class="status-badge offline">
+      <span class="dot"></span> <span class="status-text">Offline</span>
+    </div>
+  </div>
+
+  <!-- Login UI -->
+  <div id="authBox">
+    <div class="input-group">
+      <i class="fa-solid fa-envelope field-icon"></i>
+      <input id="emailField" type="email" placeholder="Email" />
+    </div>
+    <div class="input-group">
+      <i class="fa-solid fa-lock field-icon"></i>
+      <input id="passwordField" type="password" placeholder="Password" />
+    </div>
+    <button id="loginBtn" class="btn login-btn">
+      <i class="fa-solid fa-right-to-bracket"></i> Login
+    </button>
+    <p id="authMsg"></p>
+  </div>
+
+  <!-- Control UI -->
+  <div id="controlBox" style="display:none;">
+    <div class="grid-container">
+      
+      <div class="control-card">
+        <button id="gpio1Btn" class="gpio-button" data-gpio="gpio1">
+          <i class="fa-solid fa-lightbulb"></i>
+          <span>বাতি</span>
+        </button>
+        <div id="gpio1Status" class="gpio-status">OFF</div>
+      </div>
+
+      <div class="control-card">
+        <button id="gpio2Btn" class="gpio-button" data-gpio="gpio2">
+          <i class="fa-solid fa-fan"></i>
+          <span>ফ্যান-১</span>
+        </button>
+        <div id="gpio2Status" class="gpio-status">OFF</div>
+      </div>
+
+      <div class="control-card">
+        <button id="gpio3Btn" class="gpio-button" data-gpio="gpio3">
+          <i class="fa-solid fa-fan"></i>
+          <span>ফ্যান-২</span>
+        </button>
+        <div id="gpio3Status" class="gpio-status">OFF</div>
+      </div>
+
+    </div>
+
+    <button id="logoutBtn" class="btn logout-btn">
+      <i class="fa-solid fa-power-off"></i> Logout
+    </button>
+  </div>
+</div>
+
+</body>
+</html>

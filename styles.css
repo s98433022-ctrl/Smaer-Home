@@ -1,0 +1,228 @@
+body {
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at center, #24243e, #14112e, #0f0c29);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: white;
+}
+
+.card {
+  width: 400px;
+  max-width: 92%;
+  padding: 30px 25px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+}
+
+.header-section {
+  margin-bottom: 25px;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: linear-gradient(135deg, #ffffff, #b3c5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Status Badge */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.1);
+}
+.status-badge .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.online { color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); }
+.online .dot { background: #2ecc71; box-shadow: 0 0 10px #2ecc71; }
+.offline { color: #e74c3c; border: 1px solid rgba(231, 76, 60, 0.4); }
+.offline .dot { background: #e74c3c; box-shadow: 0 0 10px #e74c3c; }
+
+/* Input Fields with Icons */
+.input-group {
+  position: relative;
+  width: 100%;
+  margin-bottom: 15px;
+}
+.field-icon {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 16px;
+}
+input {
+  width: 100%;
+  padding: 14px 14px 14px 45px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  outline: none;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  transition: all 0.3s ease;
+}
+input:focus {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: #03a9f4;
+  box-shadow: 0 0 15px rgba(3, 169, 244, 0.2);
+}
+input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Global Buttons */
+.btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+.login-btn {
+  background: linear-gradient(135deg, #00b4db, #0083b0);
+  box-shadow: 0 5px 15px rgba(0, 180, 219, 0.3);
+}
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 180, 219, 0.5);
+}
+.logout-btn {
+  background: rgba(231, 76, 60, 0.2);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  color: #ff7675;
+  margin-top: 25px;
+}
+.logout-btn:hover {
+  background: #e74c3c;
+  color: white;
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+/* Grid Layout for Smart Controls */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  margin-top: 20px;
+}
+.control-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 15px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Modern Device Buttons */
+.gpio-button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+.gpio-button i {
+  font-size: 28px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect for device cards */
+.control-card:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Active/ON State Styles */
+.control-card.active-state {
+  background: rgba(46, 204, 113, 0.15);
+  border-color: rgba(46, 204, 113, 0.4);
+  box-shadow: 0 10px 20px rgba(46, 204, 113, 0.15);
+}
+.control-card.active-state .gpio-button {
+  color: #2ecc71;
+}
+.control-card.active-state .gpio-button i {
+  background: #2ecc71;
+  color: #14112e;
+  box-shadow: 0 0 15px rgba(46, 204, 113, 0.6);
+}
+/* Fan rotation effect when ON */
+.control-card.active-state .fa-fan {
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.gpio-status {
+  font-size: 11px;
+  margin-top: 8px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.2);
+  padding: 2px 8px;
+  border-radius: 10px;
+}
+.control-card.active-state .gpio-status {
+  color: #2ecc71;
+  background: rgba(46, 204, 113, 0.2);
+}
+
+#authMsg {
+  margin-top: 12px;
+  color: #ff7675;
+  font-size: 13px;
+}
